@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru" data-t="mint">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR Drop — файлы по Wi-Fi без проводов и установки</title>
+<meta name="description" content="Бесплатное приложение для Android: передавайте файлы между телефоном и любым устройством по Wi-Fi. Без интернета, без рекламы, без установки на второе устройство.">
+<meta name="theme-color" content="#0b0f1a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f1424'/%3E%3Cpath fill='%23fff' d='M7 7h8v8H7zM17 7h8v8h-8zM7 17h8v8H7z'/%3E%3Cpath fill='%232ee6a6' d='M17 17h8v8h-8z'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#0b0f1a;--card:#151c2e;--tx:#eceef3;--mu:#8a94ad;--a:#2ee6a6;--b:#5b8cff;--ln:#232b40;--on:#0b0f1a}
+[data-t=sunset]{--bg:#140c14;--card:#241524;--a:#ff8a4c;--b:#ff4f9a;--ln:#38213a}
+[data-t=light]{--bg:#f3f5f9;--card:#fff;--tx:#14161c;--mu:#5d667c;--a:#00a97a;--b:#3b5bff;--ln:#dde2ec;--on:#fff}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:17px/1.55 Inter,"Segoe UI",Roboto,system-ui,sans-serif;transition:background .4s,color .4s;overflow-x:hidden}
+a{color:inherit}
+.w{max-width:1080px;margin:0 auto;padding:0 22px}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.lg{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none}
+.lg svg{width:30px;height:30px}
+.dots{display:flex;gap:10px}
+.dots button{width:26px;height:26px;border-radius:50%;border:2px solid var(--ln);background:linear-gradient(135deg,var(--p),var(--q));cursor:pointer}
+.dots button[aria-pressed=true]{border-color:var(--tx)}
+.g{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero{display:grid;gap:34px;padding:26px 0 70px;align-items:center}
+@media(min-width:900px){.hero{grid-template-columns:1.05fr 1fr}}
+h1{font-size:clamp(36px,8.5vw,70px);line-height:1.03;letter-spacing:-.035em;font-weight:900}
+.sub{color:var(--mu);font-size:19px;max-width:520px;margin:20px 0 28px}
+.btn{display:inline-block;padding:18px 28px;border-radius:16px;font-weight:800;text-decoration:none;color:var(--on);background:linear-gradient(90deg,var(--a),var(--b));box-shadow:0 14px 40px -12px var(--a);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.lnk{margin-left:18px;color:var(--mu);text-decoration:none;font-weight:600;white-space:nowrap}
+.tags{display:flex;gap:6px 18px;flex-wrap:wrap;color:var(--mu);font-size:14px;margin-top:26px}
+.tags span:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--a);margin-right:7px}
+.stage{position:relative;width:560px;height:520px;margin:0 auto}
+@media(max-width:600px){.stage{zoom:.6}}
+.phone{position:absolute;left:14px;top:0;width:236px;height:476px;border-radius:40px;border:8px solid #05070c;background:var(--bg);box-shadow:0 0 0 2px var(--ln),0 40px 80px -24px #000;padding:26px 14px;transform:rotate(-4deg);animation:fl 6s ease-in-out infinite;overflow:hidden}
+.phone:before{content:"";position:absolute;top:8px;left:50%;margin-left:-26px;width:52px;height:8px;border-radius:6px;background:#05070c}
+.brand{font-size:22px;font-weight:900;letter-spacing:-.02em}.brand i{font-style:normal;color:var(--a)}
+.live{display:flex;align-items:center;gap:7px;color:var(--a);font-weight:600;font-size:12px;margin:12px 0 10px}
+.live s{width:8px;height:8px;border-radius:50%;background:var(--a);animation:pl 1.2s infinite alternate}
+.qrb{background:#fff;border-radius:16px;padding:9px;margin:0 auto;width:176px}
+#qr{display:block;width:100%;fill:#000}
+.addr{font:700 10.5px ui-monospace,Menlo,monospace;color:var(--a);margin:12px 0 8px;word-break:break-all}
+.pn{background:var(--card);border-radius:14px;padding:10px 12px;font-size:12px;display:flex;justify-content:space-between;margin-top:8px}
+.pn u{color:var(--mu);text-decoration:none}
+.win{position:absolute;right:0;top:150px;width:310px;border-radius:16px;background:var(--card);border:1px solid var(--ln);box-shadow:0 30px 60px -24px #000;overflow:hidden;animation:fl 7s ease-in-out -2s infinite}
+.bar{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--ln);background:var(--bg)}
+.bar i{width:9px;height:9px;border-radius:50%;background:var(--ln)}
+.bar em{font:normal 11px ui-monospace,Menlo,monospace;color:var(--mu);margin-left:8px}
+.bd{padding:14px}
+.bd h4{font-size:20px;font-weight:900;margin-bottom:8px}
+.rw{display:flex;justify-content:space-between;font-size:13px;padding:9px 0;border-bottom:1px solid var(--ln)}
+.rw u{color:var(--mu);text-decoration:none}
+.dz{border:2px dashed var(--ln);border-radius:12px;text-align:center;padding:16px 8px;margin:12px 0;color:var(--mu);font-size:13px}
+.up{font-size:12px;margin-top:8px}
+.up p{height:6px;border-radius:3px;background:var(--ln);overflow:hidden;margin-top:5px}
+.up b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--b));animation:pg 3.6s ease-in-out infinite}
+.pkt{position:absolute;left:236px;top:250px;width:12px;height:12px;border-radius:50%;background:var(--a);box-shadow:0 0 20px var(--a);animation:pk 2.2s linear infinite}
+@keyframes fl{50%{transform:translateY(-10px) rotate(var(--r,0deg))}}
+.phone{--r:-4deg}
+@keyframes pl{to{opacity:.25}}
+@keyframes pg{0%{width:0}75%,100%{width:100%}}
+@keyframes pk{0%{transform:translateX(0);opacity:0}15%,85%{opacity:1}100%{transform:translateX(80px);opacity:0}}
+section{padding:70px 0}
+h2{font-size:clamp(28px,5.5vw,44px);line-height:1.1;letter-spacing:-.03em;font-weight:900;margin-bottom:30px;max-width:640px}
+.st{display:grid;grid-template-columns:84px 1fr;gap:16px;padding:26px 0;border-top:1px solid var(--ln)}
+.st i{font:900 64px/1 Inter,system-ui,sans-serif;font-style:normal;color:transparent;-webkit-text-stroke:2px var(--a)}
+.st b{display:block;font-size:21px;margin-bottom:4px}.st span{color:var(--mu)}
+.fl{display:grid;gap:0 44px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.fl div{padding:22px 0;border-top:1px solid var(--ln)}
+.fl b{display:block;font-size:19px;margin-bottom:3px}.fl span{color:var(--mu);font-size:15.5px}
+.sws{display:flex;gap:12px;flex-wrap:wrap}
+.sw{display:flex;align-items:center;gap:10px;padding:14px 22px;border-radius:50px;border:2px solid var(--ln);background:var(--card);color:var(--tx);font:700 16px inherit;cursor:pointer}
+.sw i{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--q))}
+.sw[aria-pressed=true]{border-color:var(--a)}
+.cta{border-radius:30px;padding:clamp(30px,6vw,64px);text-align:center;background:var(--card);border:1px solid var(--ln);position:relative;overflow:hidden}
+.cta:before{content:"";position:absolute;inset:-40% 20% auto;height:70%;background:radial-gradient(closest-side,var(--a),transparent);opacity:.22}
+.cta>*{position:relative}.cta h2{margin:0 auto 14px}.cta p{color:var(--mu);margin-bottom:26px}
+details{border-top:1px solid var(--ln);padding:20px 0}
+summary{font-weight:700;font-size:18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary:after{content:"+";color:var(--a);font-size:24px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{color:var(--mu);margin-top:10px;max-width:680px}
+footer{border-top:1px solid var(--ln);padding:34px 0 50px;color:var(--mu);font-size:14px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+  <a class="lg" href="#top"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0f1424"/><path fill="#fff" d="M7 7h8v8H7zM17 7h8v8h-8zM7 17h8v8H7z"/><path fill="#2ee6a6" d="M17 17h8v8h-8z"/></svg>QR Drop</a>
+  <div class="dots" aria-label="Тема сайта">
+    <button data-set="mint" style="--p:#2ee6a6;--q:#5b8cff" aria-label="Мята"></button>
+    <button data-set="sunset" style="--p:#ff8a4c;--q:#ff4f9a" aria-label="Закат"></button>
+    <button data-set="light" style="--p:#00a97a;--q:#3b5bff" aria-label="Светлая"></button>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div>
+    <h1>Файлы по Wi-Fi.<br><span class="g">Без проводов, облаков и установки</span> на втором устройстве.</h1>
+    <p class="sub">Наведите камеру на QR-код или откройте короткий адрес в браузере компьютера. Файлы летят напрямую, без интернета.</p>
+    <a class="btn" href="QRDrop.apk" download>Скачать для Android</a><a class="lnk" href="#how">Как это работает →</a>
+    <div class="tags"><span>Бесплатно</span><span>Без рекламы</span><span>Без регистрации</span><span>Android 10+</span></div>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <div class="phone">
+      <div class="brand"><i>QR</i> Drop</div>
+      <div class="live"><s></s>Сервер включён</div>
+      <div class="qrb"><svg id="qr" viewBox="0 0 29 29"></svg></div>
+      <div class="addr">http://192.168.1.5:8080/k7x2m/</div>
+      <div class="pn"><span>Отпуск.mp4</span><u>1,2 ГБ</u></div>
+      <div class="pn"><span>Договор.pdf</span><u>340 КБ</u></div>
+    </div>
+    <div class="pkt"></div>
+    <div class="win">
+      <div class="bar"><i></i><i></i><i></i><em>192.168.1.5:8080/k7x2m/</em></div>
+      <div class="bd">
+        <h4>QR Drop</h4>
+        <div class="rw"><span>Отпуск.mp4</span><u>1,2 ГБ</u></div>
+        <div class="rw"><span>Договор.pdf</span><u>340 КБ</u></div>
+        <div class="dz">Перетащите файлы сюда</div>
+        <div class="up">Фото_01.jpg<p><b></b></p></div>
+        <div class="up">Заметки.docx<p><b style="animation-delay:-1.4s"></b></p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="how">
+  <h2 class="rv">Три шага, и файлы на месте</h2>
+  <div class="st rv"><i>1</i><div><b>Нажмите «Начать передачу»</b><span>Приложение покажет QR-код и короткий адрес вида 192.168.1.5:8080/k7x2m/.</span></div></div>
+  <div class="st rv"><i>2</i><div><b>Откройте адрес на втором устройстве</b><span>Другой телефон просто сканирует QR-код. На компьютере достаточно ввести адрес в любом браузере.</span></div></div>
+  <div class="st rv"><i>3</i><div><b>Подтвердите и передавайте</b><span>Разрешите новое устройство на телефоне, и файлы пойдут в обе стороны. Полученное ждёт в папке Загрузки/QRDrop.</span></div></div>
+</section>
+
+<section>
+  <h2 class="rv">Сделано, чтобы просто работать</h2>
+  <div class="fl rv">
+    <div><b>Работает без интернета</b><span>Нужна только общая сеть Wi-Fi или точка доступа вашего телефона.</span></div>
+    <div><b>Ничего не ставить на второе устройство</b><span>Подойдёт любой браузер на компьютере, планшете или чужом телефоне.</span></div>
+    <div><b>Каждое устройство нужно подтвердить</b><span>Чужой человек в сети не получит доступ без вашего «Разрешить».</span></div>
+    <div><b>Большие файлы без облаков</b><span>Видео и архивы идут напрямую потоком и не загружаются на чужие серверы.</span></div>
+    <div><b>Работает в фоне</b><span>Выключили экран, а передача продолжается. Уведомление покажет, что приложение активно.</span></div>
+    <div><b>Без рекламы и слежки</b><span>Нет аккаунтов, аналитики и рекламы. Приложение ничего о вас не собирает.</span></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="rv">Подберите настроение</h2>
+  <p class="rv" style="color:var(--mu);margin:-14px 0 24px">В приложении три темы. Нажмите, и весь сайт примерит цвета.</p>
+  <div class="sws rv">
+    <button class="sw" data-set="mint" style="--p:#2ee6a6;--q:#5b8cff"><i></i>Мята</button>
+    <button class="sw" data-set="sunset" style="--p:#ff8a4c;--q:#ff4f9a"><i></i>Закат</button>
+    <button class="sw" data-set="light" style="--p:#00a97a;--q:#3b5bff"><i></i>Светлая</button>
+  </div>
+</section>
+
+<section id="install">
+  <h2 class="rv">Установка за минуту</h2>
+  <div class="st rv"><i>1</i><div><b>Скачайте APK-файл</b><span>Нажмите кнопку ниже. Файл сохранится в «Загрузки».</span></div></div>
+  <div class="st rv"><i>2</i><div><b>Откройте файл и разрешите установку</b><span>Телефон спросит разрешение установить приложение из этого источника. Согласитесь.</span></div></div>
+  <div class="st rv"><i>3</i><div><b>Если Play Protect предупредит</b><span>Приложение новое и не из Google Play, поэтому выберите «Всё равно установить».</span></div></div>
+</section>
+
+<section>
+  <div class="cta rv">
+    <h2>Попробуйте прямо сейчас</h2>
+    <p>Бесплатно. Без регистрации. Android 10 и новее.</p>
+    <a class="btn" href="QRDrop.apk" download>Скачать QR Drop</a>
+  </div>
+</section>
+
+<section>
+  <h2 class="rv">Частые вопросы</h2>
+  <div class="rv">
+    <details><summary>Это безопасно?</summary><p>Файлы идут только внутри вашей сети Wi-Fi, адрес содержит случайный код, а каждое новое устройство нужно подтвердить. Соединение не шифруется, поэтому не включайте передачу в общественном Wi-Fi, где вы не доверяете соседям.</p></details>
+    <details><summary>Нужен ли интернет?</summary><p>Нет. Достаточно, чтобы оба устройства были в одной сети: домашний Wi-Fi или точка доступа, раздаваемая телефоном.</p></details>
+    <details><summary>Куда сохраняются файлы с компьютера?</summary><p>В папку Загрузки/QRDrop на телефоне. Список полученных файлов виден в приложении.</p></details>
+    <details><summary>Сколько это стоит?</summary><p>Ничего. В приложении нет рекламы и платных функций.</p></details>
+    <details><summary>Почему приложения нет в Google Play?</summary><p>Пока оно распространяется напрямую с этого сайта. Поэтому телефон может показать предупреждение при установке, это нормально для приложений не из магазина.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <b style="color:var(--tx)">QR Drop</b> · Приложение не собирает, не хранит и не отправляет личные данные. Файлы передаются только между вашими устройствами в локальной сети.
+</footer>
+</div>
+
+<script>
+(function(){
+  var n=29,s=document.getElementById('qr'),h='',r=7;
+  var rnd=function(){r=(r*1103515245+12345)&0x7fffffff;return r/0x7fffffff};
+  var P=[[0,0],[n-7,0],[0,n-7]];
+  for(var y=0;y<n;y++)for(var x=0;x<n;x++){
+    if(P.some(function(p){return x>=p[0]-1&&x<=p[0]+7&&y>=p[1]-1&&y<=p[1]+7}))continue;
+    if(rnd()>.52)h+='<rect x="'+x+'" y="'+y+'" width="1.02" height="1.02"/>';
+  }
+  P.forEach(function(p){h+='<path fill-rule="evenodd" d="M'+p[0]+','+p[1]+'h7v7h-7zM'+(p[0]+1)+','+(p[1]+1)+'v5h5v-5zM'+(p[0]+2)+','+(p[1]+2)+'h3v3h-3z"/>'});
+  s.innerHTML=h;
+})();
+var R=document.documentElement,bt=document.querySelectorAll('[data-set]');
+function setT(t){R.setAttribute('data-t',t);try{localStorage.setItem('t',t)}catch(e){}
+  bt.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.set===t)});
+  var m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(R).getPropertyValue('--bg').trim()}
+var saved='mint';try{saved=localStorage.getItem('t')||'mint'}catch(e){}
+setT(saved);
+bt.forEach(function(b){b.onclick=function(){setT(b.dataset.set)}});
+var els=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+  els.forEach(function(e){io.observe(e)});
+}else els.forEach(function(e){e.classList.add('in')});
+</script>
+</body>
+</html>
